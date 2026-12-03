@@ -11,9 +11,14 @@
 // keywords per call. This job batches accordingly and adds a short pause
 // between batches to stay inside the API's request-rate limit.
 
-import "dotenv/config";
 import { getBoardItems, changeColumnValues, columnValue } from "./lib/monday.js";
 import { resolveRegion, regions, boardsByRegion } from "./config.js";
+
+// Load a local .env when present; in GitHub Actions the secrets are already
+// in the environment.
+try {
+  process.loadEnvFile();
+} catch {}
 
 const SEMRUSH_ANALYTICS_URL = "https://api.semrush.com/";
 const BATCH_SIZE = 100; // Semrush keyword_overview max per call
